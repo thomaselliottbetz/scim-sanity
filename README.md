@@ -94,11 +94,11 @@ Three documentation interfaces are served automatically:
 - **[http://127.0.0.1:8000/redoc](http://127.0.0.1:8000/redoc)** — ReDoc. A clean, single-page reference layout presenting the same schema information in a format better suited to reading than experimenting. Useful when you want to understand the full response structure before integrating.
 - **[http://127.0.0.1:8000/openapi.json](http://127.0.0.1:8000/openapi.json)** — The raw OpenAPI 3.1 specification. Download this to import the API into Postman or Insomnia, generate a typed client in any language, or integrate scim-sanity into API gateways and toolchains that consume OpenAPI specs. The schema is stable within major versions.
 
-![Swagger UI — three endpoints, no internal routes exposed](images/swagger-overview.png)
+![Swagger UI — three endpoints, no internal routes exposed](https://raw.githubusercontent.com/thomaselliottbetz/scim-sanity/main/images/swagger-overview.png)
 
 *Swagger UI (`/docs`) — all three endpoints with schemas and a live "Try it out" button.*
 
-![ReDoc — Probe endpoint with full schema and response sample](images/redoc-probe.png)
+![ReDoc — Probe endpoint with full schema and response sample](https://raw.githubusercontent.com/thomaselliottbetz/scim-sanity/main/images/redoc-probe.png)
 
 *ReDoc (`/redoc`) — typed schema fields, defaults, and a real probe response sample side by side.*
 
