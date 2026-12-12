@@ -145,7 +145,7 @@ def main(ctx, file: Optional[str], patch: bool, read_stdin: bool):
             sys.exit(1)
     elif file:
         try:
-            with open(file, "r") as f:
+            with open(file, "r", encoding="utf-8") as f:
                 data = json.load(f)
             exit_code = _validate_and_report(data, operation, file)
             sys.exit(exit_code)
