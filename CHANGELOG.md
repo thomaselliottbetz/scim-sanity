@@ -5,6 +5,11 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Removed
+- **Python 3.9 support** — Python 3.9 reached end of life in October 2025 and no longer receives security fixes, and GitHub's `ubuntu-latest` runners (Ubuntu 26.04) no longer provide it, so it could not be tested. `requires-python` is now `>=3.10`. **Compatibility note:** pip on Python 3.9 will keep installing 0.7.4, the last release that supports it.
+
 ## [0.7.4] - 2026-10-25
 
 ### Fixed
