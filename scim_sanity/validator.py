@@ -322,7 +322,7 @@ class SCIMValidator:
 def validate_file(file_path: str, operation: str = "full") -> Tuple[bool, List[ValidationError]]:
     """Validate a JSON file containing SCIM data."""
     try:
-        with open(file_path, "r") as f:
+        with open(file_path, "r", encoding="utf-8") as f:
             data = json.load(f)
     except json.JSONDecodeError as e:
         return False, [ValidationError(f"Invalid JSON: {e}")]

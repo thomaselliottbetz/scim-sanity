@@ -54,3 +54,48 @@ jobs:
       run: |
         pip-audit
 
+    - name: Run npm audit (web UI production dependencies)
+      working-directory: web
+      run: |
+        npm audit --omit=dev --audit-level=high
+
+  semgrep:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      security-events: write   # upload SARIF to GitHub code scanning
+    # Semgrep engine pinned by version and digest.
+    container:
+      image: semgrep/semgrep:1.189.0@sha256:2408c330d17e5454690bb878ecbe48161ca20dca131c763128f0dc4b01e27d40
+
+    steps:
+    - uses: actions/checkout@v7
+
+    # Rules pinned to a commit of semgrep/semgrep-rules rather than fetched
+    # live from the registry, so rule changes arrive as reviewed bumps of this SHA.
+    - name: Check out pinned Semgrep rules
+      uses: actions/checkout@v7
+      with:
+        repository: semgrep/semgrep-rules
+        ref: 8eb1ac1eaf0926a8b0434a68552f74edcda40db4
+        path: .semgrep-rules
+
+    - name: Run Semgrep (security rules for Python, JavaScript, TypeScript/React, and secrets)
+      run: |
+        set -eu
+        R=.semgrep-rules
+        set --
+        for d in $(find "$R/python" "$R/javascript" "$R/typescript" -type d -name security) "$R/generic/secrets"; do
+          set -- "$@" --config "$d"
+        done
+        semgrep scan --metrics=off --disable-version-check --error \
+          --exclude "$R" --sarif-output=semgrep.sarif "$@"
+
+    # Fork PRs don't get security-events: write, so skip the upload there.
+    - name: Upload SARIF to code scanning
+      if: always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
+      uses: github/codeql-action/upload-sarif@v4
+      with:
+        sarif_file: semgrep.sarif
+        category: semgrep
+
