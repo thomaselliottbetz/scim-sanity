@@ -256,6 +256,7 @@ class SCIMClient:
             else:
                 # scheme is restricted to http/https in __init__, so this cannot
                 # open a file:// or other unexpected-scheme URL
+                # nosemgrep: dynamic-urllib-use-detected
                 resp = urllib.request.urlopen(req, context=ctx, timeout=self.timeout)  # nosec B310
             with resp:
                 resp_body = resp.read().decode("utf-8", errors="replace")
